@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="mn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Banque International — Simulateur de Prêt</title>
+    <title>🏦 Хотын банк — Зээлийн Тооцоолуур</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        navy: { 800: '#0a192f', 900: '#020c1b', 950: '#010610' },
-                        gold: { 400: '#fbbf24', 500: '#d97706', 600: '#b45309' }
+                        emerald: { 800: '#065f46', 900: '#064e3b', 950: '#022c22' },
+                        amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
                     }
                 }
             }
@@ -20,27 +20,27 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script type="text/javascript">
         function googleTranslateElementInit() {
-            new google.translate.TranslateElement({ pageLanguage: 'fr', autoDisplay: true }, 'google_translate_element');
+            new google.translate.TranslateElement({ pageLanguage: 'mn', autoDisplay: false }, 'google_translate_element');
         }
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<body class="bg-stone-50 text-stone-800 flex flex-col min-h-screen">
 
-    <header class="bg-navy-900 text-white sticky top-0 z-50 shadow-md">
+    <header class="bg-emerald-950 text-white sticky top-0 z-50 shadow-lg border-b border-emerald-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <a href="index.html" class="flex items-center space-x-3">
-                    <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-navy-800 border border-gold-500/30">
-                        <i class="fa-solid fa-building-columns text-gold-400 text-2xl"></i>
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-amber-500 text-emerald-950 font-bold text-2xl shadow-inner">
+                        🏦
                     </div>
-                    <span class="font-bold text-lg sm:text-xl tracking-wider">BANQUE <span class="text-gold-400">INTERNATIONAL</span></span>
+                    <span class="font-bold text-lg sm:text-xl tracking-wider">ХОТЫН <span class="text-amber-400">БАНК</span></span>
                 </a>
                 <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium">
-                    <a href="index.html" class="hover:text-gold-400">Accueil</a>
-                    <a href="solutions.html" class="hover:text-gold-400">Nos solutions</a>
-                    <a href="simulateur.html" class="text-gold-400 font-bold">Simulateur</a>
-                    <a href="contact.html" class="hover:text-gold-400">Contact</a>
+                    <a href="index.html" class="hover:text-amber-400 transition">Нүүр хуудас</a>
+                    <a href="solutions.html" class="hover:text-amber-400 transition">Манай шийдлүүд</a>
+                    <a href="simulateur.html" class="text-amber-400 font-bold">Тооцоолуур</a>
+                    <a href="contact.html" class="hover:text-amber-400 transition">Холбоо барих</a>
                 </nav>
                 <div id="google_translate_element" class="hidden lg:block"></div>
             </div>
@@ -50,83 +50,91 @@
     <main class="py-12 bg-white flex-grow">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
-                <h1 class="text-3xl font-bold text-navy-900 mb-3">Simulateur de Prêt en Ligne</h1>
-                <p class="text-slate-600 text-sm max-w-xl mx-auto">Ajustez le montant et la durée pour estimer vos mensualités instantanément sans engagement.</p>
+                <h1 class="text-3xl font-bold text-emerald-950 mb-3">Онлайн Зээлийн Тооцоолуур</h1>
+                <p class="text-stone-600 text-sm max-w-xl mx-auto">Зээлийн дүн болон эргэн төлөх хугацааг оруулж, сарын төлбөрөө ямар ч үүрэг хүлээлгүйгээр шууд тооцоолж үзээрэй.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 
-                <!-- PANNEAU DES REGLAGES (CURSEURS) -->
-                <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+                <!-- ТОХИРГООНЫ ХЭСЭГ (ГАРААР БИЧИХ & СОНГОХ) -->
+                <div class="lg:col-span-7 bg-stone-50 border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
                     
-                    <!-- Type de Prêt -->
+                    <!-- Зээлийн төрөл -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Type de projet</label>
-                        <select id="sim-type" class="w-full bg-white border border-slate-300 rounded-lg p-3 text-sm focus:outline-none focus:border-gold-500">
-                            <option value="Prêt Personnel">Prêt Personnel</option>
-                            <option value="Prêt Automobile">Prêt Automobile</option>
-                            <option value="Prêt Immobilier">Prêt Immobilier</option>
-                            <option value="Rachat de Crédit">Rachat de Crédit</option>
+                        <label for="sim-type" class="block text-xs font-bold text-stone-700 uppercase mb-2">Төслийн төрөл</label>
+                        <select id="sim-type" onchange="calculateLoan()" class="w-full bg-white border border-stone-300 rounded-xl p-3 text-sm focus:outline-none focus:border-amber-500">
+                            <option value="Хувийн зээл">Хувийн зээл</option>
+                            <option value="Автомашины зээл">Автомашины зээл</option>
+                            <option value="Орон сууцны зээл">Орон сууцны зээл</option>
+                            <option value="Зээл нэгтгэх">Зээл нэгтгэх</option>
                         </select>
                     </div>
 
-                    <!-- Montant Souhaité -->
+                    <!-- Хүссэн дүн (Харилцагч гараар бичнэ) -->
                     <div>
                         <div class="flex justify-between items-center mb-2">
-                            <label class="text-xs font-bold text-slate-700 uppercase">Montant souhaité</label>
-                            <span id="amount-display" class="font-bold text-navy-900 text-lg">10 000 €</span>
+                            <label for="amount-input" class="text-xs font-bold text-stone-700 uppercase">Хүссэн зээлийн дүн (₮)</label>
+                            <span id="amount-display" class="font-bold text-emerald-900 text-sm">10,000,000 ₮</span>
                         </div>
-                        <input type="range" id="amount-slider" min="500" max="50000" step="500" value="10000" oninput="calculateLoan()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-gold-500">
-                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                            <span>500 €</span>
-                            <span>50 000 €</span>
+                        <div class="relative">
+                            <input type="number" id="amount-input" min="100000" step="100000" value="10000000" oninput="calculateLoan()" placeholder="Жишээ нь: 10000000" class="w-full bg-white border border-stone-300 rounded-xl p-3 pr-10 text-sm font-semibold text-emerald-950 focus:outline-none focus:border-amber-500">
+                            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-500 font-bold text-sm">₮</span>
                         </div>
+                        <p id="amount-error" class="text-xs text-red-600 mt-1 hidden">Зөв дүн оруулна уу (0-ээс их байх ёстой).</p>
                     </div>
 
-                    <!-- Durée du Prêt -->
+                    <!-- Эргэн төлөх хугацаа (Харилцагч сонгоно) -->
                     <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <label class="text-xs font-bold text-slate-700 uppercase">Durée de remboursement</label>
-                            <span id="duration-display" class="font-bold text-navy-900 text-lg">36 Mois</span>
-                        </div>
-                        <input type="range" id="duration-slider" min="6" max="120" step="6" value="36" oninput="calculateLoan()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-gold-500">
-                        <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                            <span>6 Mois</span>
-                            <span>120 Mois (10 ans)</span>
-                        </div>
+                        <label for="duration-select" class="block text-xs font-bold text-stone-700 uppercase mb-2">Эргэн төлөх хугацаа</label>
+                        <select id="duration-select" onchange="calculateLoan()" class="w-full bg-white border border-stone-300 rounded-xl p-3 text-sm font-semibold text-emerald-950 focus:outline-none focus:border-amber-500">
+                            <option value="6">6 сар</option>
+                            <option value="12">12 сар (1 жил)</option>
+                            <option value="18">18 сар</option>
+                            <option value="24">24 сар (2 жил)</option>
+                            <option value="36" selected>36 сар (3 жил)</option>
+                            <option value="48">48 сар (4 жил)</option>
+                            <option value="60">60 сар (5 жил)</option>
+                            <option value="84">84 сар (7 жил)</option>
+                            <option value="120">120 сар (10 жил)</option>
+                        </select>
                     </div>
 
                 </div>
 
-                <!-- PANNEAU DES RESULTATS -->
-                <div class="lg:col-span-5 bg-navy-950 text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl border border-slate-800 flex flex-col justify-between">
+                <!-- ҮР ДҮНГИЙН ХЭСЭГ -->
+                <div class="lg:col-span-5 bg-emerald-950 text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl border border-emerald-800 flex flex-col justify-between">
                     <div>
-                        <h3 class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-6">Résumé de la simulation</h3>
+                        <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-6">Тооцооллын хураангуй</h3>
                         
                         <div class="space-y-4">
-                            <div class="bg-navy-900 p-4 rounded-xl border border-slate-800">
-                                <span class="text-xs text-slate-400 block mb-1">Mensualité estimée</span>
-                                <span id="monthly-display" class="text-3xl font-extrabold text-gold-400">290,00 € / mois</span>
+                            <div class="bg-emerald-900/70 p-4 rounded-xl border border-emerald-800">
+                                <span class="text-xs text-emerald-200/80 block mb-1">Сарын төлбөрийн тооцоо</span>
+                                <span id="monthly-display" class="text-2xl sm:text-3xl font-extrabold text-amber-400 break-words">0 ₮ / сар</span>
                             </div>
 
                             <div class="grid grid-cols-2 gap-3 text-xs">
-                                <div class="bg-navy-900 p-3 rounded-lg border border-slate-800">
-                                    <span class="text-slate-400 block">Taux Annuel (TAEG)</span>
-                                    <span class="font-bold text-white text-sm">2,5 %</span>
+                                <div class="bg-emerald-900/70 p-3 rounded-xl border border-emerald-800">
+                                    <span class="text-emerald-200/80 block">Жилийн хүү</span>
+                                    <span class="font-bold text-white text-sm">5.0 %</span>
                                 </div>
-                                <div class="bg-navy-900 p-3 rounded-lg border border-slate-800">
-                                    <span class="text-slate-400 block">Coût total du crédit</span>
-                                    <span id="total-cost-display" class="font-bold text-white text-sm">440,00 €</span>
+                                <div class="bg-emerald-900/70 p-3 rounded-xl border border-emerald-800">
+                                    <span class="text-emerald-200/80 block">Зээлийн нийт шимтгэл / хүү</span>
+                                    <span id="total-cost-display" class="font-bold text-white text-sm break-words">0 ₮</span>
                                 </div>
+                            </div>
+
+                            <div class="bg-emerald-900/40 p-3 rounded-xl border border-emerald-800/70 text-xs flex justify-between items-center">
+                                <span class="text-emerald-200/80">Нийт төлөх дүн:</span>
+                                <span id="total-repayment-display" class="font-bold text-amber-300 text-sm">0 ₮</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="pt-6 border-t border-slate-800 space-y-3">
-                        <button onclick="goToApplication()" class="w-full bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold py-3.5 rounded-lg text-sm transition shadow-lg">
-                            Faire ma demande avec cette simulation <i class="fa-solid fa-arrow-right ml-2"></i>
+                    <div class="pt-6 border-t border-emerald-800 space-y-3">
+                        <button onclick="goToApplication()" class="w-full bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold py-3.5 rounded-xl text-sm transition shadow-lg">
+                            Энэ тооцоолоор хүсэлт гаргах <i class="fa-solid fa-arrow-right ml-2"></i>
                         </button>
-                        <p class="text-[10px] text-slate-400 text-center">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
+                        <p class="text-[10px] text-emerald-200/70 text-center">Зээл нь таны санхүүгийн хариуцлага бөгөөд заавал эргэн төлөгдөнө. Шийдвэр гаргахаасаа өмнө төлөх чадвараа нягтална уу.</p>
                     </div>
                 </div>
 
@@ -134,42 +142,57 @@
         </div>
     </main>
 
-    <footer class="bg-navy-950 text-slate-400 text-xs py-8 text-center border-t border-slate-800">
-        <p>&copy; Banque International. Tous droits réservés.</p>
+    <footer class="bg-emerald-950 text-emerald-300/70 text-xs py-8 text-center border-t border-emerald-900">
+        <p>&copy; 🏦 Хотын банк. Бүх эрх хуулиар хамгаалагдсан.</p>
     </footer>
 
     <script>
+        function formatMNT(value) {
+            return Math.round(value).toLocaleString('en-US').replace(/,/g, ' ') + ' ₮';
+        }
+
         function calculateLoan() {
-            const amount = parseFloat(document.getElementById('amount-slider').value);
-            const duration = parseInt(document.getElementById('duration-slider').value);
+            const amountInput = document.getElementById('amount-input');
+            const durationSelect = document.getElementById('duration-select');
+            const errorEl = document.getElementById('amount-error');
 
-            // Mettre à jour l'affichage des curseurs
-            document.getElementById('amount-display').textContent = amount.toLocaleString('fr-FR') + ' €';
-            document.getElementById('duration-display').textContent = duration + ' Mois';
+            const amount = parseFloat(amountInput.value);
+            const duration = parseInt(durationSelect.value, 10);
 
-            // Calcul de la mensualité (Taux fixe de 2.5% annuel -> 0.025 / 12 par mois)
-            const annualRate = 0.025;
+            if (isNaN(amount) || amount <= 0) {
+                errorEl.classList.remove('hidden');
+                document.getElementById('amount-display').textContent = '0 ₮';
+                document.getElementById('monthly-display').textContent = '0 ₮ / сар';
+                document.getElementById('total-cost-display').textContent = '0 ₮';
+                document.getElementById('total-repayment-display').textContent = '0 ₮';
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            document.getElementById('amount-display').textContent = formatMNT(amount);
+
+            // Жилийн 5% тогтмол хүү -> сарын хүү = 0.05 / 12
+            const annualRate = 0.05;
             const monthlyRate = annualRate / 12;
-            
-            // Formule des mensualités à amortissement constant
+
+            // Тогтмол хорогдолтой сарын төлбөрийн томьёо
             const monthlyPayment = (amount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -duration));
             const totalRepayment = monthlyPayment * duration;
             const totalCost = totalRepayment - amount;
 
-            // Affichage dans le bloc résultat
-            document.getElementById('monthly-display').textContent = monthlyPayment.toFixed(2).replace('.', ',') + ' € / mois';
-            document.getElementById('total-cost-display').textContent = totalCost.toFixed(2).replace('.', ',') + ' €';
+            document.getElementById('monthly-display').textContent = formatMNT(monthlyPayment) + ' / сар';
+            document.getElementById('total-cost-display').textContent = formatMNT(totalCost);
+            document.getElementById('total-repayment-display').textContent = formatMNT(totalRepayment);
         }
 
         function goToApplication() {
-            const amount = document.getElementById('amount-slider').value;
+            const amount = document.getElementById('amount-input').value;
+            const duration = document.getElementById('duration-select').value;
             const type = document.getElementById('sim-type').value;
-            // Redirige vers contact.html en pré-remplissant le montant
-            window.location.href = `contact.html?montant=${amount}&type=${encodeURIComponent(type)}`;
+            window.location.href = `contact.html?montant=${encodeURIComponent(amount)}&duree=${encodeURIComponent(duration)}&type=${encodeURIComponent(type)}`;
         }
 
-        // Lancement au chargement de la page
-        window.onload = calculateLoan;
+        window.addEventListener('DOMContentLoaded', calculateLoan);
     </script>
 </body>
 </html>
