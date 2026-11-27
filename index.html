@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="mn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Banque Internationale - Solutions de Prêts et Financement</title>
+    <title>🏦 Хотын банк - Зээл болон Санхүүжилтийн Шийдлүүд</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
@@ -11,12 +11,12 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: {
-                            800: '#0f172a',
-                            900: '#0a192f',
-                            950: '#020c1b',
+                        emerald: {
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
                         },
-                        gold: {
+                        amber: {
                             400: '#fbbf24',
                             500: '#f59e0b',
                         }
@@ -26,161 +26,161 @@
         }
     </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-stone-50 text-stone-800 font-sans antialiased">
 
-    <!-- EN-TÊTE / NAVIGATION -->
-    <header class="bg-navy-900 text-white shadow-md sticky top-0 z-50">
+    <!-- ТОЛГОЙ ХЭСЭГ / ЦЭС -->
+    <header class="bg-emerald-950 text-white shadow-lg sticky top-0 z-50 border-b border-emerald-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-lg bg-gold-500 flex items-center justify-center text-navy-950 font-bold text-xl">
-                    <i class="fa-solid fa-landmark"></i>
+                <div class="w-11 h-11 rounded-xl bg-amber-500 flex items-center justify-center text-emerald-950 font-bold text-2xl shadow-inner">
+                    🏦
                 </div>
                 <div>
-                    <span class="text-lg font-bold tracking-wide block leading-none">BANQUE INTERNATIONALE</span>
-                    <span class="text-[10px] text-gold-400 tracking-widest uppercase">Services Financiers Mondiaux</span>
+                    <span class="text-xl font-extrabold tracking-wide block leading-none">ХОТЫН БАНК</span>
+                    <span class="text-[10px] text-amber-400 tracking-widest uppercase font-medium">Дэлхийн Санхүүгийн Үйлчилгээ</span>
                 </div>
             </div>
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                <a href="index.html" class="text-gold-400 transition">Accueil</a>
-                <a href="contact.html" class="hover:text-gold-400 transition">Faire une demande</a>
-                <a href="admin.html" class="hover:text-gold-400 transition text-slate-400"><i class="fa-solid fa-lock text-xs mr-1"></i> Espace Admin</a>
+                <a href="index.html" class="text-amber-400 transition">Нүүр хуудас</a>
+                <a href="contact.html" class="hover:text-amber-400 transition">Хүсэлт илгээх</a>
+                <a href="admin.html" class="hover:text-amber-400 transition text-emerald-300"><i class="fa-solid fa-lock text-xs mr-1"></i> Админ хэсэг</a>
             </nav>
         </div>
     </header>
 
-    <!-- SECTION PRINCIPALE / HERO -->
+    <!-- ҮНДСЭН ХЭСЭГ / HERO -->
     <main>
-        <section class="bg-navy-900 text-white py-20 relative overflow-hidden">
+        <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white py-20 relative overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="max-w-3xl">
-                    <span class="bg-gold-500/10 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full border border-gold-500/20 inline-block mb-4">Financement Rapide & Sécurisé</span>
+                    <span class="bg-amber-500/15 text-amber-400 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-amber-500/30 inline-block mb-4">Хурдан бөгөөд Найдвартай Санхүүжилт</span>
                     <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
-                        Concrétisez vos projets avec nos solutions de prêts sur mesure.
+                        Танд зориулсан зээлийн шийдлээр төслүүдээ бодит болгоорой.
                     </h1>
-                    <p class="text-slate-300 text-base sm:text-lg mb-8">
-                        Bénéficiez d'un accompagnement personnalisé, de taux compétitifs et d'un décaissement rapide pour tous vos besoins personnels, immobiliers ou professionnels.
+                    <p class="text-emerald-100/90 text-base sm:text-lg mb-8">
+                        Хувийн, үл хөдлөх хөрөнгийн болон бизнесийн бүх хэрэгцээнд тань тохирсон зөвлөгөө, өрсөлдөхүйц хүү, шуурхай олголтыг мэдрээрэй.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="contact.html#demande" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-8 py-3.5 rounded-lg text-center transition shadow-lg">
-                            Faire une demande de prêt
+                        <a href="contact.html#demande" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold px-8 py-3.5 rounded-xl text-center transition shadow-lg">
+                            Зээлийн хүсэлт гаргах
                         </a>
-                        <a href="contact.html" class="border border-slate-700 hover:bg-slate-800 text-white font-medium px-8 py-3.5 rounded-lg text-center transition">
-                            Nous contacter
+                        <a href="contact.html" class="border border-emerald-700 hover:bg-emerald-800/60 text-white font-medium px-8 py-3.5 rounded-xl text-center transition">
+                            Бидэнтэй холбогдох
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION SOLUTIONS DE PRÊTS -->
+        <!-- ЗЭЭЛИЙН ШИЙДЛҮҮД ХЭСЭГ -->
         <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <h2 class="text-3xl font-bold text-navy-900 mb-3">Nos Solutions de Financement</h2>
-                <p class="text-slate-600 text-sm sm:text-base">Choisissez l'offre adaptée à votre situation et profitez d'une étude de dossier simplifiée.</p>
+                <h2 class="text-3xl font-bold text-emerald-950 mb-3">Манай Санхүүжилтийн Шийдлүүд</h2>
+                <p class="text-stone-600 text-sm sm:text-base">Өөрийн нөхцөл байдалд тохирох багцыг сонгон, хялбаршуулсан судалгааны давуу талыг эдлээрэй.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- PRÊT PERSONNEL -->
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-200 p-6 flex flex-col justify-between">
+                <!-- ХУВИЙН ЗЭЭЛ -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition border border-stone-200 p-6 flex flex-col justify-between">
                     <div>
-                        <div class="w-full h-56 flex items-center justify-center bg-slate-50 rounded-lg overflow-hidden mb-6 p-2 border border-slate-100">
-                            <img src="pret-personnel.jpg" alt="Prêt personnel" class="max-w-full max-h-full object-contain mx-auto my-auto">
+                        <div class="w-full h-56 flex items-center justify-center bg-stone-50 rounded-xl overflow-hidden mb-6 p-2 border border-stone-100">
+                            <img src="pret-personnel.jpg" alt="Хувийн зээл" class="max-w-full max-h-full object-contain mx-auto my-auto">
                         </div>
-                        <h3 class="text-xl font-bold text-navy-900 mb-2">Prêt personnel</h3>
-                        <p class="text-slate-600 text-sm mb-4">Idéal pour vos projets imprévus, voyages, équipements ou loisirs sans justificatif d'utilisation contraignant.</p>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-2">Хувийн зээл</h3>
+                        <p class="text-stone-600 text-sm mb-4">Гэнэтийн хэрэгцээ, аялал, тоног төхөөрөмж болон чөлөөт цагийн төлөвлөгөөнд тань зарцуулалтын хатуу баримт шаардахгүйгээр тохирно.</p>
                     </div>
-                    <a href="contact.html#demande" class="w-full text-center bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold py-2.5 rounded-lg transition">Faire une demande</a>
+                    <a href="contact.html#demande" class="w-full text-center bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold py-3 rounded-xl transition">Хүсэлт илгээх</a>
                 </div>
 
-                <!-- PRÊT IMMOBILIER -->
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-200 p-6 flex flex-col justify-between">
+                <!-- ОРОН СУУЦНЫ ЗЭЭЛ -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition border border-stone-200 p-6 flex flex-col justify-between">
                     <div>
-                        <div class="w-full h-56 flex items-center justify-center bg-slate-50 rounded-lg overflow-hidden mb-6 p-2 border border-slate-100">
-                            <img src="pret-immobilier.jpg" alt="Prêt immobilier" class="max-w-full max-h-full object-contain mx-auto my-auto">
+                        <div class="w-full h-56 flex items-center justify-center bg-stone-50 rounded-xl overflow-hidden mb-6 p-2 border border-stone-100">
+                            <img src="pret-immobilier.jpg" alt="Орон сууцны зээл" class="max-w-full max-h-full object-contain mx-auto my-auto">
                         </div>
-                        <h3 class="text-xl font-bold text-navy-900 mb-2">Prêt immobilier</h3>
-                        <p class="text-slate-600 text-sm mb-4">Devenez propriétaire ou financez vos travaux de rénovation avec des mensualités adaptées à votre budget.</p>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-2">Орон сууцны зээл</h3>
+                        <p class="text-stone-600 text-sm mb-4">Өөрийн төсөвт тохирсон сарын төлөлтийн нөхцөлтэйгөөр үл хөдлөх хөрөнгөтэй болох эсвэл засварын ажлаа санхүүжүүлээрэй.</p>
                     </div>
-                    <a href="contact.html#demande" class="w-full text-center bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold py-2.5 rounded-lg transition">Faire une demande</a>
+                    <a href="contact.html#demande" class="w-full text-center bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold py-3 rounded-xl transition">Хүсэлт илгээх</a>
                 </div>
 
-                <!-- PRÊT AUTOMOBILE -->
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-200 p-6 flex flex-col justify-between">
+                <!-- АВТОМАШИНЫ ЗЭЭЛ -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition border border-stone-200 p-6 flex flex-col justify-between">
                     <div>
-                        <div class="w-full h-56 flex items-center justify-center bg-slate-50 rounded-lg overflow-hidden mb-6 p-2 border border-slate-100">
-                            <img src="pret-auto.jpg" alt="Prêt automobile" class="max-w-full max-h-full object-contain mx-auto my-auto">
+                        <div class="w-full h-56 flex items-center justify-center bg-stone-50 rounded-xl overflow-hidden mb-6 p-2 border border-stone-100">
+                            <img src="pret-auto.jpg" alt="Автомашины зээл" class="max-w-full max-h-full object-contain mx-auto my-auto">
                         </div>
-                        <h3 class="text-xl font-bold text-navy-900 mb-2">Prêt automobile</h3>
-                        <p class="text-slate-600 text-sm mb-4">Solution dédiée à l'achat de votre véhicule neuf ou d'occasion, moto ou mobilité urbaine.</p>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-2">Автомашины зээл</h3>
+                        <p class="text-stone-600 text-sm mb-4">Шинэ болон хуучин автомашин, мотоцикл, хотын тээврийн хэрэгсэл худалдан авахад зориулсан тусгай шийдэл.</p>
                     </div>
-                    <a href="contact.html#demande" class="w-full text-center bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold py-2.5 rounded-lg transition">Faire une demande</a>
+                    <a href="contact.html#demande" class="w-full text-center bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold py-3 rounded-xl transition">Хүсэлт илгээх</a>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION TÉMOIGNAGES CLIENTS -->
-        <section class="py-16 bg-white border-t border-slate-200">
+        <!-- ХАРИЛЦАГЧДЫН СЭТГЭГДЭЛ ХЭСЭГ -->
+        <section class="py-16 bg-white border-t border-stone-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-12">
-                    <span class="text-gold-500 font-semibold text-xs uppercase tracking-widest bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20">Avis Vérifiés</span>
-                    <h2 class="text-3xl font-bold text-navy-900 mt-3 mb-2">Ce que disent nos clients</h2>
-                    <p class="text-slate-600 text-sm sm:text-base">Découvrez les retours d'expérience de ceux qui ont concrétisé leurs projets avec nous.</p>
+                    <span class="text-amber-600 font-semibold text-xs uppercase tracking-widest bg-amber-500/10 px-3.5 py-1 rounded-full border border-amber-500/25">Баталгаажсан Сэтгэгдэл</span>
+                    <h2 class="text-3xl font-bold text-emerald-950 mt-3 mb-2">Манай харилцагчид юу гэж хэлж байна вэ</h2>
+                    <p class="text-stone-600 text-sm sm:text-base">Бидэнтэй хамтран төслүүдээ амжилттай хэрэгжүүлсэн харилцагчдын туршлагаас танилцана уу.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Témoignage 1 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                    <!-- Сэтгэгдэл 1 -->
+                    <div class="bg-stone-50 border border-stone-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
                         <div>
-                            <div class="flex text-gold-500 mb-4 text-sm">
+                            <div class="flex text-amber-500 mb-4 text-sm">
                                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                             </div>
-                            <p class="text-slate-700 text-sm italic mb-6">
-                                "Grâce au prêt personnel de la Banque Internationale, j'ai pu financer mon projet d'entreprise rapidement. Le suivi en ligne et la réactivité du service client ont été parfaits."
+                            <p class="text-stone-700 text-sm italic mb-6">
+                                "🏦 Хотын банкны хувийн зээлийн ачаар би бизнесийн төслөө хурдан санхүүжүүлж чадсан. Онлайн хяналт болон харилцагчийн үйлчилгээний шуурхай байдал төгс байлаа."
                             </p>
                         </div>
-                        <div class="flex items-center space-x-3 border-t border-slate-200 pt-4">
-                            <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">MK</div>
+                        <div class="flex items-center space-x-3 border-t border-stone-200 pt-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-900 text-amber-400 font-bold flex items-center justify-center text-sm">МК</div>
                             <div>
-                                <h4 class="font-bold text-sm text-navy-900">Marc Kouassi</h4>
-                                <span class="text-xs text-slate-500">Entrepreneur</span>
+                                <h4 class="font-bold text-sm text-emerald-950">Марк Куасси</h4>
+                                <span class="text-xs text-stone-500">Бизнес эрхлэгч</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Témoignage 2 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                    <!-- Сэтгэгдэл 2 -->
+                    <div class="bg-stone-50 border border-stone-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
                         <div>
-                            <div class="flex text-gold-500 mb-4 text-sm">
+                            <div class="flex text-amber-500 mb-4 text-sm">
                                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                             </div>
-                            <p class="text-slate-700 text-sm italic mb-6">
-                                "Une transparence totale du début à la fin. La simulation m'a permis de voir clairement mes mensualités et le décaissement a suivi les procédures indiquées. Je recommande."
+                            <p class="text-stone-700 text-sm italic mb-6">
+                                "Эхнээсээ дуустал бүрэн ил тод байсан. Тооцоолуур нь сарын төлбөрөө тодорхой харах боломж олгож, зээл олголт заасан журмын дагуу явагдсан. Санал болгож байна."
                             </p>
                         </div>
-                        <div class="flex items-center space-x-3 border-t border-slate-200 pt-4">
-                            <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">AD</div>
+                        <div class="flex items-center space-x-3 border-t border-stone-200 pt-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-900 text-amber-400 font-bold flex items-center justify-center text-sm">АД</div>
                             <div>
-                                <h4 class="font-bold text-sm text-navy-900">Aïcha Diallo</h4>
-                                <span class="text-xs text-slate-500">Prêt Immobilier</span>
+                                <h4 class="font-bold text-sm text-emerald-950">Айша Диалло</h4>
+                                <span class="text-xs text-stone-500">Орон сууцны зээл</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Témoignage 3 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                    <!-- Сэтгэгдэл 3 -->
+                    <div class="bg-stone-50 border border-stone-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
                         <div>
-                            <div class="flex text-gold-500 mb-4 text-sm">
+                            <div class="flex text-amber-500 mb-4 text-sm">
                                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                             </div>
-                            <p class="text-slate-700 text-sm italic mb-6">
-                                "J'avais des doutes au début, mais le chat en direct et l'accompagnement sur WhatsApp m'ont mis en confiance. Obtenir mon prêt automobile a été simple et fluide."
+                            <p class="text-stone-700 text-sm italic mb-6">
+                                "Эхэндээ эргэлзэж байсан ч шууд чат болон WhatsApp-аар үзүүлсэн дэмжлэг надад итгэл төрүүлсэн. Автомашины зээл авах үйл явц маш энгийн бөгөөд саадгүй байлаа."
                             </p>
                         </div>
-                        <div class="flex items-center space-x-3 border-t border-slate-200 pt-4">
-                            <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">JT</div>
+                        <div class="flex items-center space-x-3 border-t border-stone-200 pt-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-900 text-amber-400 font-bold flex items-center justify-center text-sm">ЖТ</div>
                             <div>
-                                <h4 class="font-bold text-sm text-navy-900">Jean-Luc TOSSOU</h4>
-                                <span class="text-xs text-slate-500">Prêt Automobile</span>
+                                <h4 class="font-bold text-sm text-emerald-950">Жан-Люк ТОССУ</h4>
+                                <span class="text-xs text-stone-500">Автомашины зээл</span>
                             </div>
                         </div>
                     </div>
@@ -189,9 +189,9 @@
         </section>
     </main>
 
-    <!-- PIED DE PAGE -->
-    <footer class="bg-navy-950 text-slate-400 text-xs py-8 border-t border-slate-800 text-center">
-        <p>&copy; Banque Internationale. Tous droits réservés.</p>
+    <!-- ХӨЛ ХЭСЭГ -->
+    <footer class="bg-emerald-950 text-emerald-300/70 text-xs py-8 border-t border-emerald-900 text-center">
+        <p>&copy; 🏦 Хотын банк. Бүх эрх хуулиар хамгаалагдсан.</p>
     </footer>
 
 </body>
