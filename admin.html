@@ -1,309 +1,577 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="mn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration - Banque Internationale</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: #f4f6f9; color: #333; padding: 20px; }
-    
-    /* Écran de connexion */
-    .login-container { display: flex; justify-content: center; align-items: center; min-height: 90vh; }
-    .login-card { background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
-    .login-card h2 { margin-bottom: 20px; color: #1e293b; }
-    .form-group { margin-bottom: 15px; text-align: left; }
-    .form-group label { display: block; font-size: 14px; margin-bottom: 5px; color: #64748b; }
-    .form-group input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
-    .btn { padding: 12px; background-color: #2563eb; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; width: 100%; }
-    .btn:hover { background-color: #1d4ed8; }
-    .error-msg { color: #ef4444; font-size: 14px; margin-top: 15px; display: none; }
-
-    /* Tableau de bord */
-    .dashboard { display: none; max-width: 1300px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-    .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; }
-    .btn-logout { background-color: #dc2626; padding: 8px 16px; font-size: 14px; width: auto; }
-    .btn-logout:hover { background-color: #b91c1c; }
-
-    /* Notification Banner */
-    #notif-banner { display: none; background-color: #dcfce7; border: 1px solid #16a34a; color: #166534; padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 600; }
-
-    /* Tableaux et sections */
-    h3 { margin-bottom: 15px; color: #1e293b; }
-    table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
-    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
-    th { background-color: #f8fafc; color: #475569; }
-    .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
-    .badge-pending { background-color: #fef3c7; color: #d97706; }
-    .badge-approved { background-color: #dcfce7; color: #16a34a; }
-    .badge-rejected { background-color: #fee2e2; color: #dc2626; }
-    
-    .action-btn { padding: 6px 10px; border-radius: 4px; border: none; cursor: pointer; font-size: 12px; margin-right: 4px; margin-bottom: 4px; display: inline-block; text-decoration: none; text-align: center; }
-    .btn-approve { background-color: #16a34a; color: white; }
-    .btn-reject { background-color: #dc2626; color: white; }
-    .btn-whatsapp { background-color: #25d366; color: white; }
-    .btn-chat { background-color: #020c1b; color: white; }
-    .btn-delete { background-color: #64748b; color: white; }
-    .btn-delete:hover { background-color: #475569; }
-    img.receipt-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 1px solid #cbd5e1; }
-
-    /* Modal de Chat */
-    #chat-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; }
-    .chat-container { background: #020c1b; width: 100%; max-width: 500px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; height: 550px; border: 1px solid #1e293b; }
-    .chat-header { background: #0a192f; padding: 15px; color: white; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; }
-    .chat-messages { flex-grow: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
-    .chat-input-area { padding: 15px; background: #0a192f; display: flex; gap: 10px; border-top: 1px solid #1e293b; }
-    .chat-input-area input { flex-grow: 1; padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #020c1b; color: white; font-size: 13px; }
-    .chat-input-area button { padding: 10px 15px; background: #fbbf24; color: #020c1b; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; }
-  </style>
-</head>
-<body>
-
-  <!-- 1. FORMULAIRE DE CONNEXION -->
-  <div class="login-container" id="loginContainer">
-    <div class="login-card">
-      <h2>Connexion Admin</h2>
-      <div class="form-group">
-        <label for="email">Adresse E-mail</label>
-        <input type="email" id="email" placeholder="admin@banque.com" required>
-      </div>
-      <div class="form-group">
-        <label for="password">Mot de passe</label>
-        <input type="password" id="password" placeholder="••••••••" required>
-      </div>
-      <button type="button" class="btn" id="loginBtn">Se connecter</button>
-      <div class="error-msg" id="errorMsg"></div>
-    </div>
-  </div>
-
-  <!-- 2. TABLEAU DE BORD ADMINISTRATEUR -->
-  <div class="dashboard" id="dashboardCard">
-    <div class="dashboard-header">
-      <h2>Tableau de Bord - Banque Internationale</h2>
-      <button class="btn btn-logout" id="logoutBtn">Déconnexion</button>
-    </div>
-
-    <!-- BANNIÈRE DE NOTIFICATION -->
-    <div id="notif-banner">
-      <i class="fa-solid fa-bell mr-2"></i> <span id="notif-text">Nouvelle activité détectée sur le site !</span>
-    </div>
-
-    <h3>Demandes de Prêts & Interactions Clients</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Client</th>
-          <th>Contact / WhatsApp</th>
-          <th>Prêt & Montant</th>
-          <th>Reçu</th>
-          <th>Statut</th>
-          <th>Actions & Chat</th>
-        </tr>
-      </thead>
-      <tbody id="loansTableBody">
-        <tr>
-          <td colspan="7" style="text-align: center; color: #64748b;">Chargement des données...</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- MODAL DE DISCUSSION EN DIRECT -->
-  <div id="chat-modal">
-    <div class="chat-container">
-      <div class="chat-header">
-        <span id="chat-client-title" class="font-bold text-gold-400">Discussion avec le client</span>
-        <button onclick="closeChatModal()" class="text-slate-400 hover:text-white font-bold"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <div id="chat-messages-box" class="chat-messages">
-        <!-- Messages injectés ici -->
-      </div>
-      <div class="chat-input-area">
-        <input type="text" id="admin-chat-input" placeholder="Écrire un message au client...">
-        <button onclick="sendAdminMessage()"><i class="fa-solid fa-paper-plane"></i></button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // --- INITIALISATION SUPABASE ---
-    const SUPABASE_URL = "https://ibrbrpctifzrksfsqbiv.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_0Wbabg9JV5RrfWkm_PoIhw_xyXFNsiy";
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    let activeChatId = null;
-    let chatInterval = null;
-
-    // --- CONNEXION & SESSION ---
-    async function checkSession() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session) showDashboard();
-    }
-    checkSession();
-
-    document.getElementById('loginBtn').addEventListener('click', async () => {
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) {
-        const errDiv = document.getElementById('errorMsg');
-        errDiv.innerText = "Erreur d'authentification.";
-        errDiv.style.display = 'block';
-      } else {
-        showDashboard();
-      }
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await supabaseClient.auth.signOut();
-      location.reload();
-    });
-
-    function showDashboard() {
-      document.getElementById('loginContainer').style.display = 'none';
-      document.getElementById('dashboardCard').style.display = 'block';
-      loadDemandes();
-      
-      // Écoute en temps réel des nouvelles demandes
-      supabaseClient
-        .channel('public:demandes')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'demandes' }, payload => {
-          showNotification("Nouvelle demande de prêt ou mise à jour reçue !");
-          loadDemandes();
-        })
-        .subscribe();
-    }
-
-    function showNotification(text) {
-      const banner = document.getElementById('notif-banner');
-      document.getElementById('notif-text').innerText = text;
-      banner.style.display = 'block';
-      setTimeout(() => { banner.style.display = 'none'; }, 6000);
-    }
-
-    // --- CHARGEMENT DU TABLEAU ---
-    async function loadDemandes() {
-      const { data, error } = await supabaseClient
-        .from('demandes')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error || !data) return;
-
-      const tbody = document.getElementById('loansTableBody');
-      tbody.innerHTML = '';
-
-      data.forEach(item => {
-        const dateStr = item.created_at ? new Date(item.created_at).toLocaleDateString('fr-FR') : 'N/A';
-        const statusBadge = item.statut === 'Approuvée' 
-          ? '<span class="badge badge-approved">Approuvée</span>' 
-          : item.statut === 'Rejetée' 
-          ? '<span class="badge badge-rejected">Rejetée</span>' 
-          : '<span class="badge badge-pending">En attente</span>';
-
-        const receiptHtml = item.piece_jointe 
-          ? `<a href="${item.piece_jointe}" target="_blank"><img src="${item.piece_jointe}" class="receipt-thumb"></a>` 
-          : '<span style="color:#94a3b8; font-size:11px;">Aucun</span>';
-
-        // Lien WhatsApp pré-rempli
-        const whatsappNum = item.whatsapp ? item.whatsapp.replace(/[^0-9]/g, '') : '';
-        const whatsappLink = whatsappNum 
-          ? `<a href="https://wa.me/${whatsappNum}?text=Bonjour%20${encodeURIComponent(item.nom_complet)},%20nous%20faisons%20suite%20à%20votre%20demande%20sur%20la%20Banque%20Internationale." target="_blank" class="action-btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WA</a>` 
-          : '';
-
-        const row = `
-          <tr>
-            <td>${dateStr}</td>
-            <td><strong>${item.nom_complet || 'N/A'}</strong><br><small style="color:#64748b;">${item.email || ''}</small></td>
-            <td>${item.whatsapp || 'N/A'}</td>
-            <td>${item.type_pret || 'Prêt'} <br><strong>${item.montant || ''}</strong></td>
-            <td>${receiptHtml}</td>
-            <td>${statusBadge}</td>
-            <td>
-              <button class="action-btn btn-approve" onclick="updateStatus('${item.id}', 'Approuvée')">Valider</button>
-              <button class="action-btn btn-reject" onclick="updateStatus('${item.id}', 'Rejetée')">Rejeter</button>
-              ${whatsappLink}
-              <button class="action-btn btn-chat" onclick="openChatModal('${item.id}', '${item.nom_complet}')"><i class="fa-solid fa-comments"></i> Chat</button>
-              <button class="action-btn btn-delete" onclick="deleteDemande('${item.id}')"><i class="fa-solid fa-trash"></i></button>
-            </td>
-          </tr>
-        `;
-        tbody.innerHTML += row;
-      });
-    }
-
-    window.updateStatus = async function(id, newStatus) {
-      await supabaseClient.from('demandes').update({ statut: newStatus }).eq('id', id);
-      loadDemandes();
-    }
-
-    // --- SUPPRESSION D'UNE DEMANDE ---
-    window.deleteDemande = async function(id) {
-      if (confirm("Voulez-vous vraiment supprimer cette demande de prêt ?")) {
-        const { error } = await supabaseClient.from('demandes').delete().eq('id', id);
-        if (error) {
-          alert("Erreur lors de la suppression : " + error.message);
-        } else {
-          loadDemandes();
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏦 Хотын банк — Админ Удирдлагын Самбар</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: { 800: '#065f46', 900: '#064e3b', 950: '#022c22' },
+                        amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+                    }
+                }
+            }
         }
-      }
-    }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-stone-100 text-stone-800 min-h-screen flex flex-col">
 
-    // --- GESTION DU CHAT ADMIN <-> CLIENT ---
-    window.openChatModal = function(id, clientName) {
-      activeChatId = id;
-      document.getElementById('chat-client-title').innerText = `Discussion avec ${clientName || 'le client'}`;
-      document.getElementById('chat-modal').style.display = 'flex';
-      fetchAdminMessages();
-      chatInterval = setInterval(fetchAdminMessages, 3000);
-    }
+    <!-- ТОЛГОЙ ХЭСЭГ -->
+    <header class="bg-emerald-950 text-white sticky top-0 z-40 shadow-lg border-b border-emerald-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-500 flex items-center justify-center text-emerald-950 font-bold text-2xl shadow-inner">
+                    🏦
+                </div>
+                <div>
+                    <span class="font-bold text-lg sm:text-xl tracking-wider block leading-none">ХОТЫН <span class="text-amber-400">БАНК</span></span>
+                    <span class="text-[10px] text-emerald-300 tracking-widest uppercase">Админ Хяналтын Самбар</span>
+                </div>
+            </a>
 
-    window.closeChatModal = function() {
-      document.getElementById('chat-modal').style.display = 'none';
-      activeChatId = null;
-      clearInterval(chatInterval);
-    }
+            <div id="admin-header-actions" class="hidden items-center gap-3">
+                <button onclick="loadDemandes()" class="bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-emerald-100 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                    <i class="fa-solid fa-rotate mr-1.5"></i> Шинэчлэх
+                </button>
+                <button onclick="logoutAdmin()" class="bg-red-600/90 hover:bg-red-600 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Гарах
+                </button>
+            </div>
+        </div>
+    </header>
 
-    async function fetchAdminMessages() {
-      if (!activeChatId) return;
-      const { data } = await supabaseClient.from('demandes').select('messages').eq('id', activeChatId).single();
-      if (data && data.messages) {
-        renderChatMessages(data.messages);
-      }
-    }
+    <!-- НЭВТРЭХ ХЭСЭГ -->
+    <section id="login-section" class="flex-grow flex items-center justify-center p-4">
+        <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 max-w-md w-full shadow-lg space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-950 text-amber-400 flex items-center justify-center text-2xl shadow">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-emerald-950">Админ Нэвтрэх</h1>
+                <p class="text-xs text-stone-500">Зээлийн хүсэлт, баримт болон чатыг удирдах хэсэг</p>
+            </div>
 
-    function renderChatMessages(messages) {
-      const box = document.getElementById('chat-messages-box');
-      box.innerHTML = '';
-      messages.forEach(m => {
-        const isAdmin = m.sender === 'admin';
-        const div = document.createElement('div');
-        div.className = `p-2.5 rounded-lg max-w-[80%] ${isAdmin ? 'bg-navy-900 border border-slate-700 ml-auto text-right text-white' : 'bg-slate-800 border border-slate-700 mr-auto text-left text-white'}`;
-        div.innerHTML = `<p class="text-[10px] ${isAdmin ? 'text-gold-400' : 'text-slate-400'} font-bold mb-0.5">${isAdmin ? 'Vous (Admin)' : 'Client'}</p><p>${m.text}</p>`;
-        box.appendChild(div);
-      });
-      box.scrollTop = box.scrollHeight;
-    }
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="admin-passcode" class="block text-xs font-bold text-stone-700 uppercase mb-1.5">Нууц код</label>
+                    <input type="password" id="admin-passcode" required placeholder="Админ нууц кодоо оруулна уу" class="w-full bg-stone-50 border border-stone-300 rounded-xl p-3 text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <p id="login-error" class="text-xs text-red-600 hidden">Нууц код буруу байна. Дахин оролдоно уу.</p>
+                <button type="submit" class="w-full bg-emerald-950 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm transition shadow">
+                    Нэвтрэх
+                </button>
+            </form>
+        </div>
+    </section>
 
-    window.sendAdminMessage = async function() {
-      const input = document.getElementById('admin-chat-input');
-      const text = input.value.trim();
-      if (!text || !activeChatId) return;
+    <!-- ҮНДСЭН АДМИН САМБАР -->
+    <main id="dashboard-section" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
-      const { data } = await supabaseClient.from('demandes').select('messages').eq('id', activeChatId).single();
-      const messages = data?.messages || [];
-      
-      messages.push({ sender: 'admin', text: text, time: new Date().toISOString() });
+        <!-- СТАТИСТИК КАРТУУД -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+                <span class="text-xs text-stone-500 font-semibold block">Нийт хүсэлт</span>
+                <span id="stat-total" class="text-2xl font-extrabold text-emerald-950 mt-1 block">0</span>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+                <span class="text-xs text-stone-500 font-semibold block">Хүлээгдэж буй</span>
+                <span id="stat-pending" class="text-2xl font-extrabold text-amber-600 mt-1 block">0</span>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+                <span class="text-xs text-stone-500 font-semibold block">Баталгаажсан</span>
+                <span id="stat-approved" class="text-2xl font-extrabold text-emerald-700 mt-1 block">0</span>
+            </div>
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+                <span class="text-xs text-stone-500 font-semibold block">Нийт хүссэн дүн</span>
+                <span id="stat-amount" class="text-xl font-extrabold text-emerald-950 mt-1 block">0 ₮</span>
+            </div>
+        </div>
 
-      const { error } = await supabaseClient.from('demandes').update({ messages: messages }).eq('id', activeChatId);
-      if (!error) {
-        input.value = '';
-        renderChatMessages(messages);
-      }
-    }
-  </script>
+        <!-- ХАЙЛТ БА ШҮҮЛТҮҮР -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="relative flex-grow">
+                <i class="fa-solid fa-magnifying-glass text-stone-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input" oninput="renderDemandesList()" placeholder="Нэр, утас/WhatsApp, улс эсвэл зээлийн төрлөөр хайх..." class="w-full bg-stone-50 border border-stone-300 rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+            </div>
+            <select id="status-filter" onchange="renderDemandesList()" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-stone-700 focus:outline-none focus:border-amber-500">
+                <option value="ALL">Бүх төлөв</option>
+                <option value="Хүлээгдэж буй">Хүлээгдэж буй</option>
+                <option value="Баталгаажсан">Баталгаажсан</option>
+                <option value="Татгалзсан">Татгалзсан</option>
+            </select>
+        </div>
+
+        <!-- ХҮСЭЛТИЙН ЖАГСААЛТ + СОНГОГДСОН ХҮСЭЛТИЙН ДЭЛГЭРЭНГҮЙ & ЧАТ -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- ЗҮҮН ТАЛ: ХҮСЭЛТҮҮД -->
+            <div class="lg:col-span-5 space-y-3">
+                <h2 class="text-sm font-bold text-emerald-950 uppercase tracking-wider px-1">Хүлээн авсан хүсэлтүүд</h2>
+                <div id="demandes-list" class="space-y-3 max-h-[750px] overflow-y-auto pr-1">
+                    <div class="bg-white border border-stone-200 rounded-2xl p-6 text-center text-xs text-stone-500">
+                        Мэдээлэл ачааллаж байна...
+                    </div>
+                </div>
+            </div>
+
+            <!-- БАРУУН ТАЛ: ДЭЛГЭРЭНГҮЙ МЭДЭЭЛЭЛ, ЗУРГУУД & ШУУД ЧАТ -->
+            <div class="lg:col-span-7">
+                <div id="no-selection-card" class="bg-white border border-stone-200 rounded-2xl p-10 text-center text-stone-500 shadow-sm">
+                    <i class="fa-regular fa-folder-open text-3xl text-stone-300 mb-3 block"></i>
+                    <p class="text-sm font-medium">Дэлгэрэнгүй мэдээлэл болон чатыг харахын тулд зүүн талаас хүсэлт сонгоно уу.</p>
+                </div>
+
+                <div id="detail-panel" class="hidden space-y-6">
+                    <!-- ХЭРЭГЛЭГЧИЙН МЭДЭЭЛЭЛ & ТӨЛӨВ УДИРДАХ -->
+                    <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+                        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-stone-100 pb-4">
+                            <div>
+                                <span id="detail-status-badge" class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 mb-2">Хүлээгдэж буй</span>
+                                <h3 id="detail-name" class="text-xl font-extrabold text-emerald-950">—</h3>
+                                <p id="detail-meta" class="text-xs text-stone-500 mt-0.5">—</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="updateStatus('Баталгаажсан')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+                                    <i class="fa-solid fa-check mr-1"></i> Батлах
+                                </button>
+                                <button onclick="updateStatus('Хүлээгдэж буй')" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-2 rounded-xl transition">
+                                    <i class="fa-solid fa-clock mr-1"></i> Хүлээлгэх
+                                </button>
+                                <button onclick="updateStatus('Татгалзсан')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+                                    <i class="fa-solid fa-xmark mr-1"></i> Татгалзах
+                                </button>
+                                <button onclick="deleteSelectedDemande()" class="bg-stone-200 hover:bg-red-100 text-stone-700 hover:text-red-700 text-xs font-bold px-3 py-2 rounded-xl transition" title="Устгах">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/80">
+                                <span class="text-stone-400 text-xs block">Утас / WhatsApp</span>
+                                <span id="detail-whatsapp" class="font-bold text-stone-800">—</span>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/80">
+                                <span class="text-stone-400 text-xs block">Имэйл хаяг</span>
+                                <span id="detail-email" class="font-bold text-stone-800">—</span>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/80">
+                                <span class="text-stone-400 text-xs block">Оршин суугаа улс</span>
+                                <span id="detail-pays" class="font-bold text-stone-800">—</span>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/80">
+                                <span class="text-stone-400 text-xs block">Сарын цалин / орлого</span>
+                                <span id="detail-salaire" class="font-bold text-stone-800">—</span>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/80">
+                                <span class="text-stone-400 text-xs block">Зээлийн төрөл</span>
+                                <span id="detail-type" class="font-bold text-emerald-900">—</span>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/80">
+                                <span class="text-stone-400 text-xs block">Хүссэн зээлийн дүн</span>
+                                <span id="detail-montant" class="font-extrabold text-amber-700">—</span>
+                            </div>
+                        </div>
+
+                        <!-- ИРГЭНИЙ ҮНЭМЛЭХ БА ТӨЛБӨРИЙН БАРИМТЫН ЗУРГУУД -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="border border-stone-200 rounded-xl p-3 bg-stone-50 space-y-2">
+                                <p class="text-xs font-bold text-emerald-950 flex items-center justify-between">
+                                    <span><i class="fa-solid fa-id-card text-amber-500 mr-1"></i> Иргэний үнэмлэх</span>
+                                    <button id="zoom-id-btn" onclick="openImageModal(currentIdCardSrc)" class="hidden text-[11px] text-emerald-800 underline">Томруулах</button>
+                                </p>
+                                <div id="detail-id-card-box" class="h-44 bg-white border border-stone-200 rounded-lg flex items-center justify-center overflow-hidden text-xs text-stone-400">
+                                    Зураг байхгүй
+                                </div>
+                            </div>
+
+                            <div class="border border-stone-200 rounded-xl p-3 bg-stone-50 space-y-2">
+                                <p class="text-xs font-bold text-emerald-950 flex items-center justify-between">
+                                    <span><i class="fa-solid fa-receipt text-amber-500 mr-1"></i> Төлбөрийн баримт (350,000₮)</span>
+                                    <button id="zoom-receipt-btn" onclick="openImageModal(currentReceiptSrc)" class="hidden text-[11px] text-emerald-800 underline">Томруулах</button>
+                                </p>
+                                <div id="detail-receipt-box" class="h-44 bg-white border border-stone-200 rounded-lg flex items-center justify-center overflow-hidden text-xs text-stone-400">
+                                    Баримт ирээгүй байна
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ШУУД ЧАТ АДМИН <-> ХЭРЭГЛЭГЧ -->
+                    <div class="bg-emerald-950 border border-emerald-800 rounded-2xl overflow-hidden shadow-xl flex flex-col h-[380px]">
+                        <div class="bg-emerald-900 px-4 py-3 border-b border-emerald-800 flex items-center justify-between text-white">
+                            <span class="font-bold text-sm text-amber-400 flex items-center">
+                                <i class="fa-solid fa-comments mr-2"></i> Хэрэглэгчтэй шууд чатлах
+                            </span>
+                            <span id="chat-client-label" class="text-xs text-emerald-200">—</span>
+                        </div>
+
+                        <div id="admin-chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs bg-emerald-950">
+                            <!-- Мессежүүд энд харагдана -->
+                        </div>
+
+                        <form onsubmit="sendAdminMessage(event)" class="p-3 bg-emerald-900 border-t border-emerald-800 flex gap-2">
+                            <input type="text" id="admin-chat-input" required placeholder="Хэрэглэгч рүү хариу бичих..." class="flex-grow bg-emerald-950 border border-emerald-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                            <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold px-4 py-2 rounded-xl text-xs transition">
+                                Илгээх
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ЗУРАГ ТОМРУУЛАХ ЦОНХ (MODAL) -->
+    <div id="image-modal" onclick="closeImageModal()" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-3xl w-full p-4 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+                <span class="text-sm font-bold text-emerald-950">Зургийн үзлэг</span>
+                <button onclick="closeImageModal()" class="text-stone-500 hover:text-red-600 text-lg font-bold px-2">&times;</button>
+            </div>
+            <div class="max-h-[75vh] overflow-auto flex items-center justify-center bg-stone-100 rounded-xl p-2">
+                <img id="modal-image-preview" src="" alt="Томруулсан зураг" class="max-w-full max-h-[70vh] object-contain rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-emerald-950 text-emerald-300/70 text-xs py-6 text-center border-t border-emerald-900 mt-auto">
+        <p>&copy; 🏦 Хотын банк. Бүх эрх хуулиар хамгаалагдсан.</p>
+    </footer>
+
+    <script>
+           const SUPABASE_URL = "https://ibrbrpctifzrksfsqbiv.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_0Wbabg9JV5RrfWkm_PoIhw_xyXFNsiy";
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Шаардлагатай бол энэ нууц кодыг өөрийн хүссэн нууц кодоор солиорой
+        const ADMIN_PASSCODE = "admin2026";
+
+        let allDemandes = [];
+        let selectedDemandeId = null;
+        let syncTimer = null;
+        let currentIdCardSrc = null;
+        let currentReceiptSrc = null;
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const code = document.getElementById('admin-passcode').value;
+            const errorEl = document.getElementById('login-error');
+
+            if (code === ADMIN_PASSCODE) {
+                sessionStorage.setItem('hotyn_bank_admin_auth', '1');
+                errorEl.classList.add('hidden');
+                showDashboard();
+            } else {
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('hotyn_bank_admin_auth');
+            if (syncTimer) clearInterval(syncTimer);
+            selectedDemandeId = null;
+            document.getElementById('dashboard-section').classList.add('hidden');
+            document.getElementById('admin-header-actions').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('admin-passcode').value = '';
+        }
+
+        function showDashboard() {
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('dashboard-section').classList.remove('hidden');
+            document.getElementById('admin-header-actions').classList.remove('hidden');
+            document.getElementById('admin-header-actions').classList.add('flex');
+            loadDemandes();
+            syncTimer = setInterval(loadDemandes, 4000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (sessionStorage.getItem('hotyn_bank_admin_auth') === '1') {
+                showDashboard();
+            }
+        });
+
+        function parseNumericAmount(montantStr) {
+            if (!montantStr) return 0;
+            const cleaned = String(montantStr).replace(/[^\d.-]/g, '');
+            const num = parseFloat(cleaned);
+            return isNaN(num) ? 0 : num;
+        }
+
+        async function loadDemandes() {
+            const { data, error } = await supabaseClient
+                .from('demandes')
+                .select('*')
+                .order('id', { ascending: false });
+
+            if (error) {
+                console.error("Хүсэлт татах алдаа:", error);
+                return;
+            }
+
+            allDemandes = data || [];
+            updateStats();
+            renderDemandesList();
+
+            if (selectedDemandeId !== null) {
+                const updated = allDemandes.find(item => item.id === selectedDemandeId);
+                if (updated) {
+                    renderDetailPanel(updated, true);
+                }
+            }
+        }
+
+        function updateStats() {
+            const total = allDemandes.length;
+            const pending = allDemandes.filter(d => (d.statut || 'Хүлээгдэж буй') === 'Хүлээгдэж буй').length;
+            const approved = allDemandes.filter(d => d.statut === 'Баталгаажсан').length;
+            const sumAmount = allDemandes.reduce((acc, d) => acc + parseNumericAmount(d.montant), 0);
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-approved').textContent = approved;
+            document.getElementById('stat-amount').textContent = Math.round(sumAmount).toLocaleString('en-US').replace(/,/g, ' ') + ' ₮';
+        }
+
+        function getStatusStyle(status) {
+            if (status === 'Баталгаажсан') return 'bg-emerald-100 text-emerald-800 border border-emerald-200';
+            if (status === 'Татгалзсан') return 'bg-red-100 text-red-800 border border-red-200';
+            return 'bg-amber-100 text-amber-800 border border-amber-200';
+        }
+
+        function renderDemandesList() {
+            const query = (document.getElementById('search-input').value || '').toLowerCase().trim();
+            const statusFilter = document.getElementById('status-filter').value;
+            const container = document.getElementById('demandes-list');
+
+            const filtered = allDemandes.filter(d => {
+                const status = d.statut || 'Хүлээгдэж буй';
+                const matchesStatus = statusFilter === 'ALL' || status === statusFilter;
+                const haystack = [
+                    d.nom_complet,
+                    d.whatsapp,
+                    d.pays,
+                    d.type_pret,
+                    d.montant,
+                    d.email
+                ].filter(Boolean).join(' ').toLowerCase();
+                const matchesQuery = !query || haystack.includes(query);
+                return matchesStatus && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-white border border-stone-200 rounded-2xl p-6 text-center text-xs text-stone-500">Тохирох хүсэлт олдсонгүй.</div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            filtered.forEach(d => {
+                const isSelected = d.id === selectedDemandeId;
+                const status = d.statut || 'Хүлээгдэж буй';
+                const hasReceipt = Boolean(d.piece_jointe);
+                const hasId = Boolean(d.carte_identite);
+
+                const card = document.createElement('div');
+                card.onclick = () => selectDemande(d.id);
+                card.className = `cursor-pointer rounded-2xl p-4 border transition shadow-sm ${
+                    isSelected
+                        ? 'bg-emerald-950 text-white border-amber-400 ring-2 ring-amber-400/30'
+                        : 'bg-white text-stone-800 border-stone-200 hover:border-emerald-700'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div>
+                            <h3 class="font-bold text-sm ${isSelected ? 'text-white' : 'text-emerald-950'}">${escapeHtml(d.nom_complet || 'Нэргүй')}</h3>
+                            <p class="text-[11px] ${isSelected ? 'text-emerald-200' : 'text-stone-500'}">${escapeHtml(d.whatsapp || '—')} • ${escapeHtml(d.pays || '—')}</p>
+                        </div>
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${getStatusStyle(status)}">${escapeHtml(status)}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs pt-2 border-t ${isSelected ? 'border-emerald-800' : 'border-stone-100'}">
+                        <span class="font-semibold ${isSelected ? 'text-amber-400' : 'text-emerald-800'}">${escapeHtml(d.montant || '—')}</span>
+                        <div class="flex items-center gap-2 text-[10px]">
+                            <span class="${hasId ? 'text-emerald-400' : 'opacity-50'}"><i class="fa-solid fa-id-card"></i> Үнэмлэх</span>
+                            <span class="${hasReceipt ? 'text-amber-400 font-bold' : 'opacity-50'}"><i class="fa-solid fa-receipt"></i> Баримт</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectDemande(id) {
+            selectedDemandeId = id;
+            renderDemandesList();
+            const item = allDemandes.find(d => d.id === id);
+            if (item) {
+                renderDetailPanel(item, false);
+            }
+        }
+
+        function renderDetailPanel(d, preserveScroll) {
+            document.getElementById('no-selection-card').classList.add('hidden');
+            document.getElementById('detail-panel').classList.remove('hidden');
+
+            const status = d.statut || 'Хүлээгдэж буй';
+            const badge = document.getElementById('detail-status-badge');
+            badge.textContent = status;
+            badge.className = `inline-block text-[11px] font-bold px-3 py-1 rounded-full mb-2 ${getStatusStyle(status)}`;
+
+            document.getElementById('detail-name').textContent = d.nom_complet || 'Нэргүй';
+            document.getElementById('detail-meta').textContent = `Хүсэлтийн дугаар: #${d.id}`;
+            document.getElementById('detail-whatsapp').textContent = d.whatsapp || '—';
+            document.getElementById('detail-email').textContent = d.email || 'Оруулаагүй (заавал биш)';
+            document.getElementById('detail-pays').textContent = d.pays || '—';
+            document.getElementById('detail-salaire').textContent = d.salaire_mensuel || 'Оруулаагүй (заавал биш)';
+            document.getElementById('detail-type').textContent = d.type_pret || '—';
+            document.getElementById('detail-montant').textContent = d.montant || '—';
+            document.getElementById('chat-client-label').textContent = d.nom_complet || '';
+
+            // Иргэний үнэмлэхний зураг
+            currentIdCardSrc = d.carte_identite || null;
+            const idBox = document.getElementById('detail-id-card-box');
+            const zoomIdBtn = document.getElementById('zoom-id-btn');
+            if (currentIdCardSrc) {
+                idBox.innerHTML = `<img src="${currentIdCardSrc}" alt="Иргэний үнэмлэх" class="max-w-full max-h-full object-contain cursor-pointer" onclick="openImageModal(currentIdCardSrc)">`;
+                zoomIdBtn.classList.remove('hidden');
+            } else {
+                idBox.innerHTML = `<span>Иргэний үнэмлэхний зураг байхгүй</span>`;
+                zoomIdBtn.classList.add('hidden');
+            }
+
+            // Төлбөрийн баримтын зураг
+            currentReceiptSrc = d.piece_jointe || null;
+            const receiptBox = document.getElementById('detail-receipt-box');
+            const zoomReceiptBtn = document.getElementById('zoom-receipt-btn');
+            if (currentReceiptSrc) {
+                receiptBox.innerHTML = `<img src="${currentReceiptSrc}" alt="Төлбөрийн баримт" class="max-w-full max-h-full object-contain cursor-pointer" onclick="openImageModal(currentReceiptSrc)">`;
+                zoomReceiptBtn.classList.remove('hidden');
+            } else {
+                receiptBox.innerHTML = `<span>Төлбөрийн баримт ирээгүй байна</span>`;
+                zoomReceiptBtn.classList.add('hidden');
+            }
+
+            renderAdminMessages(d.messages || [], preserveScroll);
+        }
+
+        function renderAdminMessages(messages, preserveScroll) {
+            const container = document.getElementById('admin-chat-messages');
+            const prevScrollHeight = container.scrollHeight;
+            const wasAtBottom = container.scrollTop + container.clientHeight >= container.scrollHeight - 20;
+
+            container.innerHTML = '';
+            if (messages.length === 0) {
+                container.innerHTML = `<p class="text-emerald-300/60 text-center py-8">Одоогоор мессеж байхгүй байна.</p>`;
+                return;
+            }
+
+            messages.forEach(m => {
+                const isAdmin = m.sender === 'admin';
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-xl max-w-[85%] ${
+                    isAdmin
+                        ? 'bg-amber-500/20 border border-amber-400/40 ml-auto text-right text-white'
+                        : 'bg-emerald-900 border border-emerald-700 mr-auto text-white'
+                }`;
+                div.innerHTML = `
+                    <p class="text-[10px] ${isAdmin ? 'text-amber-300' : 'text-emerald-300'} font-bold mb-0.5">${isAdmin ? 'Админ (Та)' : 'Хэрэглэгч'}</p>
+                    <p class="text-xs break-words">${escapeHtml(m.text || '')}</p>
+                `;
+                container.appendChild(div);
+            });
+
+            if (!preserveScroll || wasAtBottom || container.scrollHeight > prevScrollHeight) {
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        async function sendAdminMessage(e) {
+            e.preventDefault();
+            if (!selectedDemandeId) return;
+
+            const input = document.getElementById('admin-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const currentItem = allDemandes.find(d => d.id === selectedDemandeId);
+            const messages = Array.isArray(currentItem?.messages) ? [...currentItem.messages] : [];
+            messages.push({ sender: 'admin', text: text, time: new Date().toISOString() });
+
+            const { error } = await supabaseClient
+                .from('demandes')
+                .update({ messages: messages })
+                .eq('id', selectedDemandeId);
+
+            if (!error) {
+                input.value = '';
+                currentItem.messages = messages;
+                renderAdminMessages(messages, false);
+            } else {
+                alert("Мессеж илгээхэд алдаа гарлаа.");
+            }
+        }
+
+        async function updateStatus(newStatus) {
+            if (!selectedDemandeId) return;
+            const { error } = await supabaseClient
+                .from('demandes')
+                .update({ statut: newStatus })
+                .eq('id', selectedDemandeId);
+
+            if (!error) {
+                await loadDemandes();
+            } else {
+                alert("Төлөв шинэчлэхэд алдаа гарлаа.");
+            }
+        }
+
+        async function deleteSelectedDemande() {
+            if (!selectedDemandeId) return;
+            const confirmed = confirm("Энэ хүсэлтийг бүрмөсөн устгах уу?");
+            if (!confirmed) return;
+
+            const { error } = await supabaseClient
+                .from('demandes')
+                .delete()
+                .eq('id', selectedDemandeId);
+
+            if (!error) {
+                selectedDemandeId = null;
+                document.getElementById('detail-panel').classList.add('hidden');
+                document.getElementById('no-selection-card').classList.remove('hidden');
+                await loadDemandes();
+            } else {
+                alert("Устгахад алдаа гарлаа.");
+            }
+        }
+
+        function openImageModal(src) {
+            if (!src) return;
+            document.getElementById('modal-image-preview').src = src;
+            document.getElementById('image-modal').classList.remove('hidden');
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+            document.getElementById('modal-image-preview').src = '';
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
 </body>
 </html>
