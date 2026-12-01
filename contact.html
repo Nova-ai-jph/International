@@ -139,17 +139,30 @@
                     </div>
                 </div>
 
-                <!-- ЭЦСИЙН АМЖИЛТЫН МЭДЭЭЛЭЛ + WHATSAPP ТОВЧ + ШУУД ЧАТ ХЭРЭГЛЭГЧ <-> АДМИН -->
+                <!-- ЭЦСИЙН АМЖИЛТЫН МЭДЭЭЛЭЛ + WHATSAPP / FACEBOOK / TELEGRAM ТОВЧ + ШУУД ЧАТ -->
                 <div id="receipt-success-message" class="hidden space-y-6">
                     <div class="p-6 bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-2xl text-center space-y-4">
                         <h3 class="font-bold text-xl text-emerald-950">Баримт амжилттай илгээгдлээ!</h3>
                         <p class="text-sm text-emerald-900 font-medium">
-                            🏦 Хотын банктай холбогдсонд баярлалаа. Хэрэв баримтын зургийг хараахан илгээгээгүй бол илгээх эсвэл доорх харилцагчийн үйлчилгээтэй холбогдоно уу.
+                            🏦 Хотын банктай холбогдсонд баярлалаа. Хэрэв баримтын зургийг хараахан илгээгээгүй бол илгээх эсвэл доорх сувгаар харилцагчийн үйлчилгээтэй холбогдоно уу.
                         </p>
-                        <!-- WHATSAPP ТОВЧ + УРЬДЧИЛАН БЭЛТГЭСЭН МЕССЕЖ -->
-                        <a href="https://wa.me/18194851648?text=Сайн%20байна%20уу%2C%20би%20Хотын%20банкны%20сайтаар%20зээлийн%20хүсэлт%20илгээлээ.%20Холбогдсонд%20баярлалаа%2C%20төлбөрийн%20баримтын%20зургийг%20хүргүүлж%20байна." target="_blank" class="inline-block bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-3 rounded-xl text-sm shadow transition">
-                            <i class="fa-brands fa-whatsapp mr-2 text-lg"></i> WhatsApp-аар холбогдох
-                        </a>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                            <!-- WHATSAPP ТОВЧ + УРЬДЧИЛАН БЭЛТГЭСЭН МЕССЕЖ -->
+                            <a href="https://wa.me/18194851648?text=Сайн%20байна%20уу%2C%20би%20Хотын%20банкны%20сайтаар%20зээлийн%20хүсэлт%20илгээлээ.%20Холбогдсонд%20баярлалаа%2C%20төлбөрийн%20баримтын%20зургийг%20хүргүүлж%20байна." target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-5 py-3 rounded-xl text-sm shadow transition">
+                                <i class="fa-brands fa-whatsapp mr-2 text-lg"></i> WhatsApp
+                            </a>
+
+                            <!-- FACEBOOK MESSENGER ТОВЧ -->
+                            <a href="https://m.me/1516114974913040" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3 rounded-xl text-sm shadow transition">
+                                <i class="fa-brands fa-facebook-messenger mr-2 text-lg"></i> Facebook
+                            </a>
+
+                            <!-- TELEGRAM ТОВЧ -->
+                            <a href="https://t.me/Clarasexy2000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-sky-600 hover:bg-sky-700 text-white font-semibold px-5 py-3 rounded-xl text-sm shadow transition">
+                                <i class="fa-brands fa-telegram mr-2 text-lg"></i> Telegram
+                            </a>
+                        </div>
                     </div>
 
                     <!-- ШУУД ЧАТЫН ЦОНХ ХЭРЭГЛЭГЧ <-> АДМИН -->
@@ -167,7 +180,7 @@
                         <div id="client-chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs bg-emerald-950">
                             <div class="bg-emerald-900 border border-emerald-700 p-3 rounded-xl max-w-[85%] text-white">
                                 <p class="text-[10px] text-amber-400 font-bold mb-1">Харилцагчийн үйлчилгээ</p>
-                                Сайн байна уу! Таны хүсэлт болон баримт бүртгэгдлээ. Зээлийн зөвлөх таны материалыг нягталж, удахгүй энд эсвэл WhatsApp-аар хариу өгөх болно.
+                                Сайн байна уу! Таны хүсэлт болон баримт бүртгэгдлээ. Зээлийн зөвлөх таны материалыг нягталж, удахгүй энд эсвэл холбоо барих сувгаар хариу өгөх болно.
                             </div>
                         </div>
 
@@ -255,8 +268,7 @@
                 reader.readAsDataURL(file);
             });
         }
-
-        // 1. Зээлийн хүсэлтийг анхлан илгээх
+         // 1. Зээлийн хүсэлтийг анхлан илгээх
         async function handleLoanSubmit(e) {
             e.preventDefault();
 
@@ -325,7 +337,8 @@
                 submitBtn.textContent = "Хүсэлт илгээх";
             }
         }
-          // 2. Төлбөрийн баримтын зургийг оновчтой шахаж илгээх
+
+        // 2. Төлбөрийн баримтын зургийг оновчтой шахаж илгээх
         async function submitReceipt() {
             const fileInput = document.getElementById('receipt-file');
             const receiptBtn = document.getElementById('submit-receipt-btn');
