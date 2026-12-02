@@ -223,9 +223,26 @@
         const SUPABASE_ANON_KEY = "sb_publishable_0Wbabg9JV5RrfWkm_PoIhw_xyXFNsiy";
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+        // TELEGRAM МЭДЭГДЛИЙН ТОХИРГОО (Дараагийн алхамд бөглөнө)
+        const TELEGRAM_BOT_TOKEN = "REMPLACE_PAR_TON_BOT_TOKEN";
+        const TELEGRAM_CHAT_ID = "REMPLACE_PAR_TON_CHAT_ID";
+
         let currentRequestId = null;
         let chatInterval = null;
         let pendingClientChatImage = null;
+
+        function notifyAdminTelegram(title, message) {
+            if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID || TELEGRAM_BOT_TOKEN.startsWith("REMPLACE_")) return;
+            const text = `🏦 ${title}\n${message}`;
+            fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: text
+                })
+            }).catch(() => {});
+        }
 
         // Тооцоолуурын хуудаснаас ирсэн дүн болон төрлийг автоматаар бөглөх
         window.addEventListener('DOMContentLoaded', () => {
@@ -344,6 +361,7 @@
                     if (data && data.length > 0) {
                         currentRequestId = data[0].id;
                     }
+                    notifyAdminTelegram("Шинэ зээлийн хүсэлт", `${nom} (${montant} ₮) хүсэлт илгээлээ.`);
                     document.getElementById('loan-form').classList.add('hidden');
                     document.getElementById('loan-confirmation-step').classList.remove('hidden');
                 }
@@ -382,6 +400,7 @@
                     }
                 }
 
+                notifyAdminTelegram("Төлбөрийн баримт ирлээ", `Хүсэлт #${currentRequestId} баримтын зургаа илгээлээ.`);
                 document.getElementById('loan-confirmation-step').classList.add('hidden');
                 document.getElementById('receipt-success-message').classList.remove('hidden');
 
@@ -499,9 +518,16 @@
             if (btn) btn.disabled = false;
 
             if (!error) {
+                const hadImage = Boolean(pendingClientChatImage);
                 input.value = '';
                 clearClientChatImage();
                 renderClientMessages(messages);
+                notifyAdminTelegram(
+                    "Шинэ чат мессеж",
+                    hadImage && !text
+                        ? "Хэрэглэгч чатаар зураг илгээлээ."
+                        : (hadImage ? `${text} (+ зураг)` : text)
+                );
             } else {
                 alert("Зураг эсвэл мессеж хадгалахад алдаа гарлаа.");
             }
