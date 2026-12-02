@@ -223,9 +223,9 @@
         const SUPABASE_ANON_KEY = "sb_publishable_0Wbabg9JV5RrfWkm_PoIhw_xyXFNsiy";
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // TELEGRAM МЭДЭГДЛИЙН ТОХИРГОО (Дараагийн алхамд бөглөнө)
-        const TELEGRAM_BOT_TOKEN = "REMPLACE_PAR_TON_BOT_TOKEN";
-        const TELEGRAM_CHAT_ID = "REMPLACE_PAR_TON_CHAT_ID";
+        // TELEGRAM МЭДЭГДЛИЙН ТОХИРГОО
+        const TELEGRAM_BOT_TOKEN = "9115077689:AAGW13-6BG6Nfzt6RLobKU8hT4EjyBlWJeQ";
+        const TELEGRAM_CHAT_ID = "6558540094";
 
         let currentRequestId = null;
         let chatInterval = null;
@@ -491,6 +491,8 @@
             const btn = document.getElementById('client-chat-send-btn');
             if (btn) btn.disabled = true;
 
+            const hadImage = Boolean(pendingClientChatImage);
+
             const { data, error: fetchError } = await supabaseClient
                 .from('demandes')
                 .select('messages')
@@ -518,7 +520,6 @@
             if (btn) btn.disabled = false;
 
             if (!error) {
-                const hadImage = Boolean(pendingClientChatImage);
                 input.value = '';
                 clearClientChatImage();
                 renderClientMessages(messages);
